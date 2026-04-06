@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body
+{
+background: linear-gradient(to right,#22c55e,#4ade80);
+font-family: Arial;
+text-align: center;
+color: white;
+}
+
+.dashboard-box
+{
+background: white;
+color: black;
+width: 70%;
+margin: auto;
+margin-top: 40px;
+padding: 25px;
+border-radius: 15px;
+box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+}
+
+.answer-block
+{
+text-align: left;
+margin-top: 15px;
+padding: 10px;
+border-bottom: 1px solid gray;
+}
+
+button
+{
+padding: 10px 25px;
+margin: 10px;
+border: none;
+border-radius: 8px;
+background: #15803d;
+color: white;
+font-size: 16px;
+cursor: pointer;
+}
+
+button:hover
+{
+background: #166534;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard-box">
+
+<h1>🌱 Final Quiz Result</h1>
+
+<h2 id="scoreText"></h2>
+
+<h3 id="badgeText"></h3>
+
+<h2>📋 Answer Summary</h2>
+
+<div id="answerList"></div>
+
+<br>
+
+<button onclick="restartQuiz()">🔄 Restart Quiz</button>
+
+<button onclick="logout()">🚪 Logout</button>
+
+</div>
+
+
+<script>
+
+window.onload = function()
+{
+
+let score =
+localStorage.getItem("score");
+
+let answers =
+JSON.parse(localStorage.getItem("answers")) || [];
+
+
+// show score properly
+document.getElementById("scoreText").innerHTML =
+"Your Score: " + score + " / 200";
+
+
+
+// badge system
+let badge = "";
+
+if(score >= 160)
+badge = "🏆 Expert Farmer";
+
+else if(score >= 100)
+badge = "🌾 Intermediate Farmer";
+
+else
+badge = "🌱 Beginner Farmer";
+
+
+document.getElementById("badgeText").innerHTML =
+"Badge Earned: " + badge;
+
+
+
+// show answer summary from Q1 correctly
+let summaryHTML = "";
+
+answers.forEach((item,index)=>
+{
+
+summaryHTML +=
+
+"<div class='answer-block'>" +
+
+"<b>Q" + (index+1) + ":</b> " +
+item.question +
+
+"<br><b>Your Answer:</b> " +
+item.selected +
+
+"<br><b>Correct Answer:</b> " +
+item.correct +
+
+"<br><b>Result:</b> " +
+(item.isCorrect ? "✅ Correct" : "❌ Wrong") +
+
+"</div>";
+
+});
+
+
+document.getElementById("answerList").innerHTML =
+summaryHTML;
+
+};
+
+
+
+// restart button
+function restartQuiz()
+{
+window.location.href = "quiz.html";
+}
+
+
+
+// logout button
+function logout()
+{
+localStorage.clear();
+
+window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+
+</html>
